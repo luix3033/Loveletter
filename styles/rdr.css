@@ -1,0 +1,562 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"Cormorant Garamond",serif;
+
+    overflow:hidden;
+
+    background:#140c08;
+
+    color:#fff;
+
+    width:100vw;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+}
+
+/* ==========================================
+   CÉU
+========================================== */
+
+#sky{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffb56b 0%,
+        #d96a2c 35%,
+        #52261b 70%,
+        #140c08 100%
+    );
+
+    animation:sunset 30s linear infinite alternate;
+
+    z-index:-20;
+
+}
+
+@keyframes sunset{
+
+    from{
+
+        filter:brightness(1);
+
+    }
+
+    to{
+
+        filter:brightness(.6) saturate(.8);
+
+    }
+
+}
+
+/* ==========================================
+   SOL
+========================================== */
+
+#sun{
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:#ffd47d;
+
+    left:50%;
+
+    top:18%;
+
+    transform:translateX(-50%);
+
+    box-shadow:
+
+    0 0 120px rgba(255,190,90,.7);
+
+}
+
+/* ==========================================
+   LUA
+========================================== */
+
+#moon{
+
+    position:absolute;
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:#f6f4ef;
+
+    top:12%;
+
+    right:12%;
+
+    opacity:0;
+
+    animation:moon 30s infinite alternate;
+
+}
+
+@keyframes moon{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================
+   ESTRELAS
+========================================== */
+
+#stars{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+
+    background-image:
+
+    radial-gradient(circle,#fff 1px,transparent 1px);
+
+    background-size:140px 140px;
+
+    animation:stars 30s infinite alternate;
+
+}
+
+@keyframes stars{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:.7;
+
+    }
+
+}
+
+/* ==========================================
+   MONTANHAS
+========================================== */
+
+#mountains{
+
+    position:absolute;
+
+    bottom:30%;
+
+    width:100%;
+
+    height:260px;
+
+    background:
+
+    linear-gradient(to top,#1f120d,#352118);
+
+    clip-path:polygon(
+        0 100%,
+        0 60%,
+        10% 45%,
+        22% 58%,
+        34% 30%,
+        46% 55%,
+        58% 25%,
+        72% 60%,
+        84% 35%,
+        100% 55%,
+        100% 100%
+    );
+
+    z-index:-10;
+
+}
+
+/* ==========================================
+   CHÃO
+========================================== */
+
+#ground{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:35%;
+
+    background:#1b120d;
+
+}
+
+/* ==========================================
+   CAPIM
+========================================== */
+
+#grass{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:90px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 6px,
+        #3b4b22 6px 8px
+    );
+
+    opacity:.55;
+
+    animation:wind 5s ease-in-out infinite;
+
+}
+
+@keyframes wind{
+
+    50%{
+
+        transform:translateX(8px);
+
+    }
+
+}
+
+/* ==========================================
+   CAVALO
+========================================== */
+
+#horse{
+
+    position:absolute;
+
+    left:14%;
+
+    bottom:28%;
+
+    font-size:90px;
+
+    animation:horseMove 4s ease-in-out infinite;
+
+    filter:brightness(.85);
+
+}
+
+@keyframes horseMove{
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+}
+
+/* ==========================================
+   FOGUEIRA
+========================================== */
+
+#campfire{
+
+    position:absolute;
+
+    bottom:23%;
+
+    right:18%;
+
+}
+
+.fire{
+
+    width:42px;
+
+    height:70px;
+
+    background:
+
+    radial-gradient(circle at center,
+
+    #ffe28c,
+
+    #ff7a22 60%,
+
+    transparent);
+
+    border-radius:50% 50% 40% 40%;
+
+    animation:fire .6s infinite alternate;
+
+}
+
+.fire.glow{
+
+    position:absolute;
+
+    inset:0;
+
+    filter:blur(20px);
+
+    opacity:.6;
+
+}
+
+@keyframes fire{
+
+    from{
+
+        transform:scale(.95);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+/* ==========================================
+   CARTA
+========================================== */
+
+#letter{
+
+    width:min(760px,90%);
+
+    background:rgba(35,22,16,.75);
+
+    backdrop-filter:blur(8px);
+
+    padding:60px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 20px 60px rgba(0,0,0,.45);
+
+    text-align:center;
+
+    z-index:5;
+
+}
+
+.chapter{
+
+    color:#d2b37f;
+
+    letter-spacing:6px;
+
+    font-size:.9rem;
+
+}
+
+h1{
+
+    font-family:"Cinzel",serif;
+
+    font-size:3.3rem;
+
+    margin:15px 0;
+
+}
+
+.divider{
+
+    width:90px;
+
+    height:2px;
+
+    background:#d59a45;
+
+    margin:25px auto 40px;
+
+}
+
+#poem{
+
+    white-space:pre-line;
+
+    font-size:1.35rem;
+
+    line-height:2;
+
+}
+
+footer{
+
+    margin-top:45px;
+
+    color:#d2b37f;
+
+    font-size:1.3rem;
+
+}
+
+/* ==========================================
+   PLAYER
+========================================== */
+
+#playButton{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:62px;
+
+    height:62px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#5a351d;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    z-index:20;
+
+}
+
+#playButton:hover{
+
+    transform:scale(1.08);
+
+    background:#7a4927;
+
+    box-shadow:
+
+    0 0 25px rgba(255,150,60,.4);
+
+}
+
+/* ==========================================
+   VINHETA
+========================================== */
+
+#vignette{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(circle,
+
+    transparent 55%,
+
+    rgba(0,0,0,.65));
+
+}
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media(max-width:768px){
+
+#letter{
+
+padding:35px;
+
+}
+
+h1{
+
+font-size:2.2rem;
+
+}
+
+#poem{
+
+font-size:1.05rem;
+
+line-height:1.8;
+
+}
+
+#horse{
+
+font-size:60px;
+
+left:8%;
+
+}
+
+#campfire{
+
+right:8%;
+
+}
+
+}
+

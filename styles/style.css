@@ -1,0 +1,1184 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+:root{
+
+    --bg:#090B15;
+    --bg2:#14192B;
+
+    --primary:#ff6fa9;
+    --secondary:#ffd4e6;
+
+    --text:#f5f5f5;
+    --gray:#bdbdbd;
+
+    --glass:rgba(255,255,255,.08);
+
+    --border:rgba(255,255,255,.12);
+
+    --shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+
+/* ==========================
+BODY
+========================== */
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:'Poppins',sans-serif;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+
+/* ==========================
+FUNDO
+========================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at top,#ff6fa920,transparent 40%),
+
+    radial-gradient(circle at bottom,#6f7dff20,transparent 50%),
+
+    linear-gradient(180deg,#090B15,#10192c);
+
+    z-index:-3;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    backdrop-filter:blur(80px);
+
+    z-index:-2;
+
+}
+
+
+/* ==========================
+SEÇÕES
+========================== */
+
+section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+}
+
+
+/* ==========================
+CARTÃO
+========================== */
+
+section>div{
+
+    width:min(900px,100%);
+
+    background:var(--glass);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+}
+
+
+/* ==========================
+TIPOGRAFIA
+========================== */
+
+h1,h2,h3{
+
+    font-family:'Cormorant Garamond',serif;
+
+}
+
+h1{
+
+    font-size:4rem;
+
+}
+
+h2{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+
+}
+
+h3{
+
+    font-size:2.3rem;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+}
+
+p{
+
+    color:var(--text);
+
+    line-height:1.9;
+
+    font-size:1.1rem;
+
+    margin-bottom:25px;
+
+}
+
+
+/* ==========================
+LINKS
+========================== */
+
+a{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ff6fa9,#ff4b8c);
+
+    padding:16px 34px;
+
+    border-radius:999px;
+
+    transition:.35s;
+
+    font-weight:600;
+
+}
+
+a:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(255,111,169,.35);
+
+}
+
+
+/* ==========================
+IMAGENS
+========================== */
+
+img{
+
+    width:220px;
+
+    height:300px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    margin:10px;
+
+    transition:.35s;
+
+}
+
+img:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+/* ==========================
+PLAYER
+========================== */
+
+#music-player{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 20px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    z-index:999;
+
+}
+
+#music-player h4{
+
+    font-size:15px;
+
+}
+
+#music-player span{
+
+    font-size:13px;
+
+    color:var(--gray);
+
+}
+
+#play-btn{
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#ff6fa9,#ff4b8c);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.3s;
+
+}
+
+#play-btn:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+/* ==========================
+SCROLL
+========================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+
+/* ==========================
+RESPONSIVO
+========================== */
+
+@media(max-width:768px){
+
+section{
+
+    padding:25px 15px;
+
+}
+
+section>div{
+
+    padding:25px;
+
+}
+
+h1{
+
+    font-size:2.8rem;
+
+}
+
+h2{
+
+    font-size:2.2rem;
+
+}
+
+h3{
+
+    font-size:1.8rem;
+
+}
+
+p{
+
+    font-size:1rem;
+
+}
+
+img{
+
+    width:100%;
+
+    height:auto;
+
+}
+
+#music-player{
+
+    right:10px;
+
+    bottom:10px;
+
+    transform:scale(.9);
+
+}
+
+}
+
+/* ==========================================
+   PÉTALAS DE CEREJEIRA
+========================================== */
+
+#petals{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+.petal{
+
+    position:absolute;
+
+    top:-50px;
+
+    background:linear-gradient(
+        145deg,
+        #ffd5e5,
+        #ffb8d2
+    );
+
+    border-radius:70% 0 70% 0;
+
+    box-shadow:0 0 12px rgba(255,180,220,.45);
+
+    animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+    0%{
+
+        transform:
+        translateY(-50px)
+        translateX(0)
+        rotate(0deg);
+
+    }
+
+    20%{
+
+        transform:
+        translateY(20vh)
+        translateX(-20px)
+        rotate(70deg);
+
+    }
+
+    40%{
+
+        transform:
+        translateY(40vh)
+        translateX(25px)
+        rotate(150deg);
+
+    }
+
+    60%{
+
+        transform:
+        translateY(60vh)
+        translateX(-15px)
+        rotate(230deg);
+
+    }
+
+    80%{
+
+        transform:
+        translateY(80vh)
+        translateX(30px)
+        rotate(310deg);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(110vh)
+        translateX(-10px)
+        rotate(360deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMAÇÃO DAS SEÇÕES
+========================================== */
+
+section{
+
+    opacity:0;
+
+    transform:
+    translateY(70px);
+
+    transition:
+
+    opacity .9s ease,
+
+    transform .9s ease;
+
+}
+
+section.show{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+}
+
+
+/* ==========================================
+   CARTÃO
+========================================== */
+
+section>div{
+
+    transition:.4s;
+
+}
+
+section>div:hover{
+
+    transform:translateY(-4px);
+
+}
+
+
+/* ==========================================
+   IMAGENS
+========================================== */
+
+img{
+
+    transition:
+    transform .4s,
+    box-shadow .4s;
+
+}
+
+img:hover{
+
+    transform:
+
+    scale(1.05)
+
+    rotate(-1deg);
+
+    box-shadow:
+
+    0 15px 35px
+
+    rgba(255,111,169,.25);
+
+}
+
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+a{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+a::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+    rgba(255,255,255,.35);
+
+    transform:skewX(-25deg);
+
+    transition:.6s;
+
+}
+
+a:hover::before{
+
+    left:150%;
+
+}
+
+
+/* ==========================================
+   MÁQUINA DE ESCREVER
+========================================== */
+
+.typing{
+
+    display:inline-block;
+
+    border-right:3px solid var(--primary);
+
+    padding-right:6px;
+
+    animation:cursor .8s infinite;
+
+}
+
+@keyframes cursor{
+
+    50%{
+
+        border-color:transparent;
+
+    }
+
+}
+
+
+/* ==========================================
+   BRILHO NAS IMAGENS
+========================================== */
+
+img{
+
+    filter:
+
+    brightness(.97)
+
+    saturate(1.05);
+
+}
+
+
+/* ==========================================
+   PLAYER
+========================================== */
+
+#music-player{
+
+    transition:.4s;
+
+}
+
+#music-player:hover{
+
+    transform:
+
+    translateY(-4px)
+
+    scale(1.03);
+
+}
+
+
+/* ==========================================
+   ANIMAÇÃO DO BOTÃO PLAY
+========================================== */
+
+#play-btn{
+
+    transition:
+
+    transform .25s,
+
+    box-shadow .25s;
+
+}
+
+#play-btn:hover{
+
+    transform:scale(1.1);
+
+    box-shadow:
+
+    0 0 20px
+
+    rgba(255,111,169,.5);
+
+}
+
+
+/* ==========================================
+   TEXTO
+========================================== */
+
+p{
+
+    animation:textFade .8s;
+
+}
+
+@keyframes textFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   ESTRELAS
+========================================== */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(
+    white 1px,
+    transparent 1px);
+
+    background-size:
+
+    120px 120px;
+
+    opacity:.08;
+
+    animation:stars 25s linear infinite;
+
+    z-index:-2;
+
+}
+
+@keyframes stars{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-120px);
+
+    }
+
+}
+
+/* ==========================================
+   CONTADOR
+========================================== */
+
+#counter-section{
+
+    text-align:center;
+
+}
+
+#counter{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:4.5rem;
+
+    color:var(--primary);
+
+    margin:30px 0;
+
+    text-shadow:
+    0 0 15px rgba(255,111,169,.4);
+
+    animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.04);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   CARROSSEL
+========================================== */
+
+.carousel{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:700px;
+
+    margin:40px auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:420px;
+
+}
+
+.slide{
+
+    position:absolute;
+
+    width:270px;
+
+    height:360px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    background:white;
+
+    padding:10px 10px 40px;
+
+    opacity:0;
+
+    transform:
+
+    scale(.8)
+
+    rotate(-8deg);
+
+    transition:
+
+    opacity .8s,
+
+    transform .8s;
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.active-slide{
+
+    opacity:1;
+
+    transform:
+
+    scale(1)
+
+    rotate(0deg);
+
+}
+
+
+/* ==========================================
+   POLAROID
+========================================== */
+
+.slide{
+
+    border:10px solid white;
+
+    background:white;
+
+}
+
+.slide:hover{
+
+    transform:
+
+    scale(1.05)
+
+    rotate(-2deg);
+
+}
+
+
+/* ==========================================
+   ÚLTIMA PÁGINA
+========================================== */
+
+#gallery h2{
+
+    margin-bottom:30px;
+
+}
+
+#gallery p{
+
+    max-width:700px;
+
+    margin:40px auto;
+
+}
+
+
+/* ==========================================
+   CORAÇÕES
+========================================== */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    font-size:20px;
+
+    color:#ff6fa9;
+
+    pointer-events:none;
+
+    animation:heartUp linear forwards;
+
+}
+
+@keyframes heartUp{
+
+    0%{
+
+        transform:
+
+        translateY(0)
+
+        scale(.5);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+
+        translateY(-110vh)
+
+        scale(1.4)
+
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ==========================================
+   FADE FINAL
+========================================== */
+
+#gallery{
+
+    position:relative;
+
+}
+
+#gallery::after{
+
+    content:"❤️";
+
+    display:block;
+
+    font-size:4rem;
+
+    margin-top:40px;
+
+    animation:heartbeat 1.8s infinite;
+
+}
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    25%{
+
+        transform:scale(1.2);
+
+    }
+
+    50%{
+
+        transform:scale(.95);
+
+    }
+
+    75%{
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMAÇÕES EXTRAS
+========================================== */
+
+section{
+
+    animation-duration:1s;
+
+}
+
+h2,h3{
+
+    animation:title 1s;
+
+}
+
+@keyframes title{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media(max-width:768px){
+
+#counter{
+
+    font-size:2.8rem;
+
+}
+
+.carousel{
+
+    min-height:300px;
+
+}
+
+.slide{
+
+    width:210px;
+
+    height:290px;
+
+}
+
+}
+
+#cursor-glow{
+
+    position:fixed;
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+        rgba(255,120,180,.20),
+        transparent 70%
+    );
+
+    pointer-events:none;
+
+    transform:translate(-50%,-50%);
+
+    z-index:-1;
+
+    transition:left .08s linear,
+               top .08s linear;
+
+}
+
+#letter{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:.6s;
+
+}
+
+.show-letter{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+#envelope{
+
+    cursor:pointer;
+
+    transition:.5s;
+
+}
+
+#envelope.opened{
+
+    transform:rotateX(180deg);
+
+}
